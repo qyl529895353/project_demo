@@ -7,7 +7,17 @@ WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE 1
 ENV PYTHONUNBUFFERED 1
 
-# 安装系统依赖
+# 更换Debian镜像源为腾讯云
+RUN echo "deb http://mirrors.cloud.tencent.com/debian/ buster main non-free contrib" > /etc/apt/sources.list && \
+    echo "deb http://mirrors.cloud.tencent.com/debian-security buster/updates main" >> /etc/apt/sources.list && \
+    echo "deb http://mirrors.cloud.tencent.com/debian/ buster-updates main non-free contrib" >> /etc/apt/sources.list && \
+    echo "deb http://mirrors.cloud.tencent.com/debian/ buster-backports main non-free contrib" >> /etc/apt/sources.list && \
+    echo "deb-src http://mirrors.cloud.tencent.com/debian-security buster/updates main" >> /etc/apt/sources.list && \
+    echo "deb-src http://mirrors.cloud.tencent.com/debian/ buster main non-free contrib" >> /etc/apt/sources.list && \
+    echo "deb-src http://mirrors.cloud.tencent.com/debian/ buster-updates main non-free contrib" >> /etc/apt/sources.list && \
+    echo "deb-src http://mirrors.cloud.tencent.com/debian/ buster-backports main non-free contrib" >> /etc/apt/sources.list
+
+# 安装系统依赖（包含PostgreSQL所需的开发库）
 RUN apt-get update && apt-get install -y \
     gcc \
     libpq-dev \
@@ -23,5 +33,5 @@ COPY . .
 # 创建静态文件目录
 RUN mkdir -p static
 
-# 运行迁移和启动服务器
-CMD python manage.py migrate && python manage.py runserver 0.0.0.0:8000
+# 运行迁移和启动Gunicorn服务器
+CMD python manage.py migrate && gunicorn config.wsgi:application --bind 0.0.0.0:8000

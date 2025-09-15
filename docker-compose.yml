@@ -3,27 +3,34 @@ version: '3.8'
 services:
   web:
     build: .
-    command: python manage.py runserver 0.0.0.0:8000
     volumes:
       - .:/app
     ports:
       - "8000:8000"
     environment:
       - DJANGO_SETTINGS_MODULE=config.settings
-      - SECRET_KEY=django-insecure-your-secret-key-here
-      - DEBUG=1
-      - DATABASE_URL=mysql://django_user:django_password@db:3306/django_db
+      - DEBUG=0  # 生产环境应设置为0
+      - DATABASE_URL=postgres://django_user:django_password@db:5432/django_db
+    env_file:
+      - .env  # 将敏感信息移到外部文件
     depends_on:
       - db
+    restart: unless-stopped  # 添加自动重启策略
 
   db:
-    image: mysql:8.0
+    image: postgres:13
     volumes:
-      - mysql_data:/var/lib/mysql
+      - postgres_data:/var/lib/postgresql/data/
     environment:
-      - MYSQL_DATABASE=django_db
-      - MYSQL_USER=django_user
-      - MYSQL_PASSWORD=django_password
+      - POSTGRES_DB=django_db
+      - POSTGRES_USER=django_user
+      - POSTGRES_PASSWORD=django_password
+    healthcheck:  # 添加健康检查
+      test: ["CMD-SHELL", "pg_isready -U django_user -d django_db"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    restart: unless-stopped
 
 volumes:
-  mysql_data:
+  postgres_data:
