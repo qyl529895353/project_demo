@@ -13,7 +13,7 @@ def test_signup():
     print("Testing /signup/ endpoint...")
     
     data = {
-        "email": "test@test.com",
+        "email": "test@test2.com",
         "password": "123"
     }
     
@@ -28,7 +28,7 @@ def test_signin():
     print("\nTesting /signin/ endpoint...")
     
     data = {
-        "email": "test@test.com",
+        "email": "test@test2.com",
         "password": "123"
     }
     

@@ -1,6 +1,5 @@
 from django.db import models
 from django.contrib.auth.models import AbstractBaseUser, BaseUserManager, PermissionsMixin
-from django.core.validators import RegexValidator
 
 
 class CustomUserManager(BaseUserManager):
@@ -33,15 +32,8 @@ class CustomUserManager(BaseUserManager):
 
 
 class CustomUser(AbstractBaseUser, PermissionsMixin):
-    # 邮箱验证正则表达式
-    email_validator = RegexValidator(
-        regex=r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
-        message='Enter a valid email address'
-    )
-    
     email = models.EmailField(
         unique=True,
-        validators=[email_validator],
         verbose_name='email address'
     )
     is_active = models.BooleanField(default=True)

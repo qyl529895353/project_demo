@@ -8,7 +8,6 @@
 - ✅ 用户登录端点 `/signin/`  
 - ✅ 获取用户信息端点 `/me/`
 - ✅ JWT令牌认证
-- ✅ 邮箱正则验证
 - ✅ Docker容器化部署
 
 ## 项目结构
@@ -132,11 +131,10 @@ curl --location 'http://127.0.0.1:8000/me/' \
 - **Django REST Framework 3.14.0** - REST API框架
 - **Simple JWT 5.3.0** - JWT认证
 - **PostgreSQL** - 数据库（Docker版本）
-- **SQLite** - 开发数据库
+
 
 ## 配置说明
 
-- 邮箱验证使用正则表达式：`^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$`
 - JWT访问令牌有效期：60分钟
 - JWT刷新令牌有效期：1天
 - 默认使用SQLite数据库，生产环境建议使用PostgreSQL
